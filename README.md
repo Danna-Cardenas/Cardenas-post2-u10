@@ -1,38 +1,36 @@
-# Productos Service — Analisis SonarQube
+# Productos Service — Mejoras SonarQube
 
-## Objetivo
-Configurar SonarQube y JaCoCo, ejecutar el analisis inicial y documentar hallazgos.
+## Quality Gate personalizado
+- Nombre: Estandar Universidad
+- Condiciones: Bugs > 0, Coverage < 60%, Code Smells > 5, Duplicated Lines > 5%
 
-## Estado inicial del analisis
-| Categoria | Cantidad | Rating |
-|-----------|----------|--------|
-| Bugs | X | ? |
-| Vulnerabilidades | X | ? |
-| Code Smells | X | ? |
-| Cobertura | X% | — |
+## Comparativo de metricas
+| Metrica | Antes | Despues |
+|---------|-------|---------|
+| Bugs | X | X |
+| Code Smells | X | X |
+| Cobertura | X% | X% |
+| Quality Gate | Failed/Passed | Passed |
 
-## Hallazgos principales identificados
-### Bug 1: [nombre del bug]
-- Archivo: ProductoService.java, linea X
-- Descripcion: [descripcion del problema]
-- Severidad: [Critical/Major/Minor]
+## Correcciones aplicadas
+- Bug: `buscar()` lanza `NoSuchElementException` en vez de retornar null.
+- Code Smell: inyeccion por constructor en `ProductoService`.
+- Code Smell: uso de `isBlank()` y extraccion de `validarDatos()`.
 
-### Code Smell 1: [nombre]
-- Archivo: ProductoService.java, linea X
-- Descripcion: [descripcion]
+## Capturas comparativas
+![Dashboard antes](img/sonar-dashboard-antes.png)
+![Dashboard despues](img/sonar-dashboard-despues.png)
+![Quality Gate](img/sonar-quality-gate.png)
 
-### Code Smell 2: [nombre]
-- Archivo: ProductoService.java, linea X
-- Descripcion: [descripcion]
+## CI con SonarQube
+![CI](https://github.com/USUARIO/Cardenas-post2-u10/actions/workflows/ci.yml/badge.svg)
 
-## Capturas del dashboard
-![Dashboard SonarQube](img/sonar-dashboard.png)
-![Detalle Bugs](img/sonar-bugs.png)
+El workflow usa `SONAR_TOKEN` como secreto del repositorio.
 
 ## Ejecucion local
 1. Levantar SonarQube con Docker.
 2. Ejecutar `mvn clean verify`.
-3. Ejecutar `mvn sonar:sonar -Dsonar.token=TU_TOKEN`.
+3. Ejecutar `mvn clean verify sonar:sonar -Dsonar.token=TU_TOKEN`.
 
 ## Notas
 - Coloca las capturas en la carpeta `img/` con los nombres indicados.
