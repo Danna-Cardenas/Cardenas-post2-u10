@@ -66,7 +66,7 @@ mvn clean verify sonar:sonar -Dsonar.token=TU_TOKEN -Dsonar.host.url=http://loca
 ![Quality Gate](img/passed.png)
 
 ## GitHub Actions — CI Pipeline
-![GitHub Actions]()
+![GitHub Actions](img/git.png)
 
 > Nota: El análisis de SonarQube se ejecuta localmente con Docker.
 > El workflow de CI compila y ejecuta las pruebas automáticamente en cada push.
