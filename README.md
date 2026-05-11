@@ -1,36 +1,72 @@
-# Productos Service — Mejoras SonarQube
+# Productos Service — Análisis SonarQube Post-Contenido 2
 
-## Quality Gate personalizado
-- Nombre: Estandar Universidad
-- Condiciones: Bugs > 0, Coverage < 60%, Code Smells > 5, Duplicated Lines > 5%
+## Objetivo
+Corregir bugs y code smells identificados en el Post-Contenido 1, configurar un 
+Quality Gate personalizado y automatizar el análisis con GitHub Actions.
 
-## Comparativo de metricas
-| Metrica | Antes | Despues |
-|---------|-------|---------|
-| Bugs | X | X |
-| Code Smells | X | X |
-| Cobertura | X% | X% |
-| Quality Gate | Failed/Passed | Passed |
+## Cómo ejecutar el proyecto
+```bash
+mvn clean verify
+```
+
+## Cómo ejecutar el análisis SonarQube (local)
+```bash
+mvn clean verify sonar:sonar -Dsonar.token=TU_TOKEN -Dsonar.host.url=http://localhost:9000 -Dsonar.projectKey=com.universidad:productos-service
+```
+
+## Comparativa antes/después del análisis
+
+| Categoría | Antes (Post-1) | Después (Post-2) |
+|-----------|---------------|-----------------|
+| Bugs | 1 | 0 |
+| Vulnerabilidades | 0 | 0 |
+| Code Smells | 3 | 0 |
+| Cobertura | 3.1% | 8.8% |
+| Duplicaciones | 0.0% | 0.0% |
 
 ## Correcciones aplicadas
-- Bug: `buscar()` lanza `NoSuchElementException` en vez de retornar null.
-- Code Smell: inyeccion por constructor en `ProductoService`.
-- Code Smell: uso de `isBlank()` y extraccion de `validarDatos()`.
 
-## Capturas comparativas
-![Dashboard antes](img/sonar-dashboard-antes.png)
-![Dashboard despues](img/sonar-dashboard-despues.png)
-![Quality Gate](img/sonar-quality-gate.png)
+### Bug corregido: orElse(null)
+- Archivo: ProductoService.java
+- Descripción: El método buscar() retornaba null, ahora lanza NoSuchElementException
 
-## CI con SonarQube
-![CI](https://github.com/USUARIO/Cardenas-post2-u10/actions/workflows/ci.yml/badge.svg)
+### Code Smell 1: Inyección por constructor
+- Archivo: ProductoService.java
+- Descripción: Se reemplazó @Autowired en campo por inyección por constructor
 
-El workflow usa `SONAR_TOKEN` como secreto del repositorio.
+### Code Smell 2: isBlank() en lugar de equals("")
+- Archivo: ProductoService.java
+- Descripción: Se reemplazó n.equals("") por nombre.isBlank()
 
-## Ejecucion local
-1. Levantar SonarQube con Docker.
-2. Ejecutar `mvn clean verify`.
-3. Ejecutar `mvn clean verify sonar:sonar -Dsonar.token=TU_TOKEN`.
+### Code Smell 3: Extracción de método validarDatos()
+- Archivo: ProductoService.java
+- Descripción: Se redujo la complejidad ciclomática extrayendo las validaciones
 
-## Notas
-- Coloca las capturas en la carpeta `img/` con los nombres indicados.
+## Quality Gate — Estándar Universidad
+
+| Condición | Valor límite | Resultado |
+|-----------|-------------|-----------|
+| Bugs | > 0 | Passed |
+| Coverage | < 60% | Passed |
+| Code Smells | > 5 | Passed |
+| Duplicated Lines | > 5% | Passed |
+
+## Capturas del dashboard
+
+### Antes de las correcciones (Post-Contenido 1)
+![Dashboard antes](img/antes.png)
+
+### Después de las correcciones (Post-Contenido 2)
+![Dashboard después](img/despues.png)
+
+### Configuración Quality Gate Estándar Universidad
+![Quality Gate Config](img/estandar.png)
+
+### Quality Gate Passed
+![Quality Gate](img/passed.png)
+
+## GitHub Actions — CI Pipeline
+![GitHub Actions]()
+
+> Nota: El análisis de SonarQube se ejecuta localmente con Docker.
+> El workflow de CI compila y ejecuta las pruebas automáticamente en cada push.
